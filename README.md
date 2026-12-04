@@ -19,7 +19,7 @@ Keep private contact details, education records, source documents, original came
 
 ## Walkthroughs
 
-The four-step video-app example is fictional and uses schematic screens with no patient data or clinical measurements. The eight-step language-model diagram explains training with authored examples, not recorded checkpoint outputs. The six-step agent diagram illustrates search, feedback and a refined query; the final evaluation loop is proposed, and File System remains disabled. These are explanatory animations, not live backend sessions.
+The four-step video-app example is fictional and uses schematic screens with no patient data or clinical measurements. The eight-step language-model diagram explains training with authored examples, not recorded checkpoint outputs. The six-step agent diagram illustrates search, feedback and a refined query; the final loop illustrates offline retrieval evaluation, and File System remains disabled. These are explanatory animations, not live backend sessions.
 
 All walkthroughs are directly visible, use distinct numbered colors, support manual selection and replay, pause offscreen, and respect reduced-motion preferences.
 
