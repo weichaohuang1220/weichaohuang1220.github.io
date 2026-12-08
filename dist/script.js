@@ -81,6 +81,59 @@ reducedMotion.addEventListener('change', () => {
   if (reveal) reveal.disconnect();
 });
 
+// Loop the news list upward while it overflows; hover, focus or touch pauses it.
+{
+  const originals = [...list.children];
+  let clones = [];
+  let loop = 0, pos = 0, last = 0, frame = 0, resumeTimer;
+  let hovered = false, focused = false, touched = false;
+  let inView = !('IntersectionObserver' in window);
+  function step(now) {
+    if (last) pos += Math.min(now - last, 100) * 0.02;
+    last = now;
+    if (pos >= loop) pos -= loop;
+    newsWindow.scrollTop = pos;
+    frame = requestAnimationFrame(step);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    last = 0;
+    if (!clones.length || hovered || focused || touched || !inView || document.hidden || reducedMotion.matches) return;
+    pos = newsWindow.scrollTop;
+    if (pos >= loop) pos -= loop;
+    frame = requestAnimationFrame(step);
+  }
+  function measure() {
+    clones.forEach(clone => clone.remove());
+    clones = [];
+    if (!reducedMotion.matches && originals.length && newsWindow.scrollHeight > newsWindow.clientHeight + 1) {
+      clones = originals.map(item => {
+        const clone = item.cloneNode(true);
+        clone.classList.add('news-clone');
+        clone.setAttribute('aria-hidden', 'true');
+        return clone;
+      });
+      list.append(...clones);
+      loop = clones[0].offsetTop - originals[0].offsetTop;
+    }
+    sync();
+  }
+  newsWindow.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovered = true; sync(); } });
+  newsWindow.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { hovered = false; sync(); } });
+  newsWindow.addEventListener('focusin', () => { focused = true; sync(); });
+  newsWindow.addEventListener('focusout', () => { focused = false; sync(); });
+  newsWindow.addEventListener('touchstart', () => { clearTimeout(resumeTimer); touched = true; sync(); }, { passive: true });
+  newsWindow.addEventListener('touchend', () => { resumeTimer = setTimeout(() => { touched = false; sync(); }, 3000); }, { passive: true });
+  document.addEventListener('visibilitychange', sync);
+  reducedMotion.addEventListener('change', measure);
+  window.addEventListener('resize', measure, { passive: true });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => { inView = entries[0].isIntersecting; sync(); }).observe(newsWindow);
+  }
+  measure();
+}
+
 const navLinks = [...document.querySelectorAll('nav a')];
 const targets = navLinks.map(link => document.querySelector(link.hash));
 let queued = false;

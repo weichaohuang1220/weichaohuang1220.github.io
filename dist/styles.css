@@ -196,6 +196,7 @@ body.page-hidden::before, body.page-hidden h1, body.page-hidden .portrait-wrap::
   section, .entry { break-inside: avoid; }
   .entry { box-shadow: none; }
   .news-window { max-height: none; overflow: visible; }
+  .news-clone { display: none !important; }
 }
 
 
