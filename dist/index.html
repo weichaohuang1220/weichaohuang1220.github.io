@@ -71,7 +71,10 @@
               <ol class="news-list" hidden></ol>
             </div>
             <script type="application/json" id="news-data">[
-              {"date": "2026-12-08", "text": "Submitted 4 bug-fix pull requests to SGLang, an open-source LLM serving framework, covering request logging, kernels, offloading and context parallelism. All under review."}
+              {"date": "2026-12-08", "text": "Submitted SGLang PR #56156: fixes a prefill crash when GLM MTP runs with context parallelism (issue #56122). Under review."},
+              {"date": "2026-12-07", "text": "Submitted SGLang PR #56051: replaces a confusing TypeError with a clear error when --offload-group-size is used on models like Qwen2 (issue #56048). Under review."},
+              {"date": "2026-12-07", "text": "Submitted SGLang PR #56040: fixes a crash in sgl-kernel activation kernels on empty inputs (issue #54057). Under review."},
+              {"date": "2026-12-07", "text": "Submitted SGLang PR #56039: stops --log-requests from rewriting token-id requests with decoded text (issue #55702). Under review."}
             ]</script>
           </section>
 
